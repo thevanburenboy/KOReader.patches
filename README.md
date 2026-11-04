@@ -1,6 +1,8 @@
 # koeader-readestbookprogress
 Patches KOReader to use the same book/page progress calculation as Readest. *Built with AI assistance*
 
+Feel free to fork or make any PRs. I will probably not be actively maintaining this but I should be replying to any PRs or issues. This is relatively small-scope so it may be a single-release patch.
+
 ## Why?
 I created this for the express purpose of making sure my external progress syncs (e.g., the BookOrbit plugin and its function to push to Hardcover, Storygraph, etc.) used the same way to calculate % complete in KOReader and in Readest.
 
