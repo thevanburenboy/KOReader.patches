@@ -6,4 +6,4 @@ Repository of user patches I have created for my own use.
 [Documentation](./docs/ConfirmInternalLinks.md)
 ## Readest Book Progress
 [Download patch](./2-readest-progress-koreader-override.lua) |
-[Documentation](./docs/readestbookprogress.md)
+[Documentation](./docs/ReadestProgress.md)
