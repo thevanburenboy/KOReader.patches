@@ -1,0 +1,38 @@
+name: Publish KOReader Patches
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '*.lua'
+      - '.github/workflows/publish-patches.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-patches
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Publish latest patches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view patches >/dev/null 2>&1; then
+            gh release upload patches ./*.lua --clobber
+          else
+            gh release create patches ./*.lua \
+              --title "Latest Patches" \
+              --notes "Automatically updated versions of all available KOReader user patches." \
+              --latest
+          fi
