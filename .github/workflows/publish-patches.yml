@@ -33,6 +33,6 @@ jobs:
           else
             gh release create patches ./*.lua \
               --title "Latest Patches" \
-              --notes "Automatically updated versions of all available KOReader user patches." \
+              --notes "Automatically updated versions of all KOReader user patches in this repo." \
               --latest
           fi
